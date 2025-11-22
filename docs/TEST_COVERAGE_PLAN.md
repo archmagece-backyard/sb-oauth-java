@@ -1,0 +1,476 @@
+# Test Coverage Improvement Plan
+
+## Executive Summary
+
+**Current Status**: 40% overall test coverage (119 tests)
+**Target**: 75% overall test coverage
+**Timeline**: 3-6 months
+**Priority**: High (blocking future releases)
+
+---
+
+## Current Coverage Analysis (2025-11-22)
+
+### Module-Level Coverage
+
+| Module | Current Coverage | Target | Gap | Priority |
+|--------|------------------|--------|-----|----------|
+| **oauth-client** | ~60% | 80% | +20% | P1 - High |
+| **connector-naver** | ~80% | 90% | +10% | P2 - Medium |
+| **connector-kakao** | ~15% | 80% | +65% | P0 - Critical |
+| **connector-google** | ~15% | 80% | +65% | P0 - Critical |
+| **connector-facebook** | ~15% | 80% | +65% | P0 - Critical |
+| **storage-redis** | 0% | 70% | +70% | P1 - High |
+| **storage-ehcache** | 0% | 70% | +70% | P1 - High |
+| **integration-spring** | 0% | 60% | +60% | P2 - Medium |
+| **test-helper** | N/A | N/A | N/A | N/A |
+
+### Package-Level Coverage (oauth-client)
+
+Based on JaCoCo CSV analysis:
+
+#### ✅ Well-Tested (>80% coverage)
+- `org.scriptonbasestar.oauth.client.config.OAuthBaseConfig` - **100%** ✅
+- `org.scriptonbasestar.oauth.client.DefaultOAuth2GenerateAuthorizeEndpointFunction` - **100%** ✅
+- `org.scriptonbasestar.oauth.client.OAuth20Constants` - **100%** ✅
+- `org.scriptonbasestar.oauth.client.OAuth10aConstants` - **100%** ✅
+- `org.scriptonbasestar.oauth.client.util.Preconditions` - **90%** ✅
+- `org.scriptonbasestar.oauth.client.util.ParamUtil` - **91%** ✅
+- `org.scriptonbasestar.oauth.client.http.Param` - **91%** ✅
+
+#### ⚠️ Partially Tested (40-80% coverage)
+- `org.scriptonbasestar.oauth.client.util.SBStringDigestUtil` - **67%**
+- `org.scriptonbasestar.oauth.client.util.OAuthEncodeUtil` - **68%**
+- `org.scriptonbasestar.oauth.client.http.ParamList` - **67%**
+
+#### ❌ Untested (<40% coverage)
+- `org.scriptonbasestar.oauth.client.http.HttpRequest` - **0%** 🚨
+- `org.scriptonbasestar.oauth.client.DefaultOAuth2ResourceFunction` - **0%** 🚨
+- `org.scriptonbasestar.oauth.client.util.SBSingleInstances` - **0%** 🚨
+- `org.scriptonbasestar.oauth.client.util.SBSingleInstances.ObjectMapperHolder` - **0%** 🚨
+- `org.scriptonbasestar.oauth.client.util.SBSingleInstances.GsonHolder` - **0%** 🚨
+- `org.scriptonbasestar.oauth.client.OAuthConstants` - **0%** 🚨
+
+### Connector Coverage (Naver - Reference Implementation)
+
+| Class | Coverage | Lines Covered | Lines Missed |
+|-------|----------|---------------|--------------|
+| `OAuth2NaverAccesstokenFunction` | **100%** | 30 | 0 ✅ |
+| `OAuth2NaverConfig` | **94%** | 17 | 1 |
+| `OAuth2NaverTokenRes` | **33%** | 2 | 4 |
+| `OAuth2NaverCallbackRes` | **0%** | 0 | 1 🚨 |
+| `OAuth2NaverGenerateAuthorizeEndpointFunction` | **0%** | 0 | 10 🚨 |
+
+**Naver Connector Target**: 90% (currently ~80%)
+
+---
+
+## Priority 0 (P0) - Critical Gaps
+
+### 1. Facebook Connector Test Suite
+**Current**: 1 test (minimal)
+**Target**: 10+ tests (80% coverage)
+**Estimated Effort**: 8-10 hours
+
+**Test Scenarios to Add**:
+```java
+// Authorization Flow
+- testGenerateAuthorizeUrl_withValidConfig_returnsCorrectUrl()
+- testGenerateAuthorizeUrl_withScope_includesScope()
+- testGenerateAuthorizeUrl_withState_includesState()
+
+// Access Token Flow
+- testIssueAccessToken_withValidCode_returnsToken()
+- testIssueAccessToken_withInvalidCode_throwsException()
+- testIssueAccessToken_withExpiredCode_throwsException()
+
+// Token Refresh
+- testRefreshAccessToken_withValidRefreshToken_returnsNewToken()
+- testRefreshAccessToken_withInvalidToken_throwsException()
+
+// User Profile
+- testGetUserProfile_withValidToken_returnsProfile()
+- testGetUserProfile_withExpiredToken_throwsException()
+
+// Error Handling
+- testErrorResponse_invalidClientId_throwsOAuthException()
+- testErrorResponse_networkFailure_throwsHttpException()
+```
+
+### 2. Google Connector Test Suite
+**Current**: 1 test (minimal)
+**Target**: 12+ tests (80% coverage)
+**Estimated Effort**: 10-12 hours
+
+**Test Scenarios to Add**:
+```java
+// OAuth 2.0 Standard Flow
+- testGenerateAuthorizeUrl_withPKCE_includesCodeChallenge()
+- testGenerateAuthorizeUrl_withOfflineAccess_includesPrompt()
+- testIssueAccessToken_withAuthorizationCode_returnsToken()
+- testIssueAccessToken_withPKCE_verifiesCodeVerifier()
+
+// Scope Handling
+- testAuthorizeUrl_withMultipleScopes_formatsCorrectly()
+- testAuthorizeUrl_withOpenIdConnect_includesOpenidScope()
+
+// Token Validation
+- testValidateIdToken_withValidToken_returnsTrue()
+- testValidateIdToken_withExpiredToken_returnsFalse()
+
+// Refresh Token
+- testRefreshAccessToken_withValidToken_returnsNewTokenAndKeepsRefreshToken()
+- testRefreshAccessToken_withRevokedToken_throwsException()
+
+// Discovery & Metadata
+- testDiscoveryDocument_fetchesCorrectEndpoints()
+
+// Error Handling
+- testInvalidGrantError_throwsOAuthException()
+```
+
+### 3. Kakao Connector Test Suite
+**Current**: 1 test (minimal)
+**Target**: 10+ tests (80% coverage)
+**Estimated Effort**: 8-10 hours
+
+**Test Scenarios to Add**:
+```java
+// Client Secret Optional Flow
+- testAuthorizeUrl_withoutClientSecret_succeeds()
+- testAuthorizeUrl_withAdminKey_succeeds()
+
+// Token Retrieval
+- testIssueAccessToken_withClientSecret_returnsToken()
+- testIssueAccessToken_withAdminKey_returnsToken()
+
+// User Info
+- testGetUserInfo_withValidToken_returnsProfile()
+- testGetUserInfo_withServiceTermsScope_returnsAgreements()
+
+// Token Lifecycle
+- testTokenRefresh_withValidRefreshToken_succeeds()
+- testTokenInfo_withValidAccessToken_returnsMetadata()
+
+// Kakao-Specific Features
+- testUnlinkUser_withValidToken_revokesAccess()
+
+// Error Handling
+- testInvalidAccessToken_throwsKakaoException()
+```
+
+---
+
+## Priority 1 (P1) - High Priority
+
+### 4. OAuth Client Core - Untested Classes
+
+#### HttpRequest (0% coverage) 🚨
+**Estimated Effort**: 6-8 hours
+
+```java
+// HTTP Methods
+- testGet_withParams_sendsCorrectRequest()
+- testPost_withFormData_sendsCorrectRequest()
+- testPost_withJsonBody_sendsCorrectRequest()
+
+// Headers
+- testAddHeader_withCustomHeaders_includesInRequest()
+- testSetAuthorizationBearer_addsCorrectHeader()
+
+// Response Handling
+- testExecute_successfulResponse_returnsBody()
+- testExecute_errorResponse_throwsHttpException()
+- testExecute_networkFailure_throwsIOException()
+
+// Timeout & Retry
+- testExecute_withTimeout_timesOut()
+- testExecute_withRetry_retriesOnFailure()
+```
+
+#### DefaultOAuth2ResourceFunction (0% coverage) 🚨
+**Estimated Effort**: 4-6 hours
+
+```java
+// Resource Access
+- testRun_withValidAccessToken_returnsResource()
+- testRun_withExpiredToken_throwsOAuthException()
+- testRun_withInvalidToken_throwsOAuthException()
+
+// HTTP Methods
+- testRunGet_sendsGetRequest()
+- testRunPost_sendsPostRequest()
+
+// Error Handling
+- testResourceServerError_throwsException()
+```
+
+#### SBSingleInstances (0% coverage) 🚨
+**Estimated Effort**: 2-3 hours
+
+```java
+// ObjectMapper Singleton
+- testGetObjectMapper_returnsSameInstance()
+- testGetObjectMapper_configuredCorrectly()
+
+// Gson Singleton
+- testGetGson_returnsSameInstance()
+- testGetGson_configuredCorrectly()
+
+// Thread Safety
+- testConcurrentAccess_returnsSameInstance()
+```
+
+### 5. Storage Modules (0% coverage) 🚨
+
+#### Redis Storage
+**Estimated Effort**: 8-10 hours
+
+```java
+// Token Storage
+- testSaveToken_withValidToken_storesInRedis()
+- testGetToken_withExistingToken_retrievesFromRedis()
+- testDeleteToken_removesFromRedis()
+
+// Expiration
+- testTokenExpiration_withTTL_expiresAutomatically()
+- testRefreshToken_updatesExpiration()
+
+// Connection Handling
+- testConnectionFailure_throwsStorageException()
+- testReconnection_retriesOnFailure()
+
+// Concurrent Access
+- testConcurrentWrites_handlesProperly()
+```
+
+#### EhCache Storage
+**Estimated Effort**: 6-8 hours
+
+```java
+// Token Storage
+- testSaveToken_withValidToken_storesInCache()
+- testGetToken_withExistingToken_retrievesFromCache()
+- testDeleteToken_removesFromCache()
+
+// Eviction Policy
+- testCacheFull_evictsOldestEntry()
+- testTokenExpiration_removesExpiredTokens()
+
+// Configuration
+- testCacheConfiguration_loadsCorrectly()
+```
+
+---
+
+## Priority 2 (P2) - Medium Priority
+
+### 6. Spring Integration Module (0% coverage)
+**Estimated Effort**: 12-15 hours
+
+```java
+// Autoconfiguration
+- testAutoConfiguration_withProperties_createsBean()
+- testAutoConfiguration_withoutProperties_doesNotCreateBean()
+
+// Spring Security Integration
+- testOAuthFilter_validToken_allowsAccess()
+- testOAuthFilter_invalidToken_deniesAccess()
+
+// Bean Lifecycle
+- testOAuthConfigBean_injectsCorrectly()
+- testTokenStorageBean_configuresProperly()
+
+// Configuration Properties
+- testConfigurationProperties_bindCorrectly()
+- testConfigurationProperties_validationWorks()
+```
+
+### 7. Naver Connector - Missing Coverage
+
+**Classes to Complete**:
+- `OAuth2NaverGenerateAuthorizeEndpointFunction` (0% → 90%)
+- `OAuth2NaverCallbackRes` (0% → 80%)
+- `OAuth2NaverTokenRes` (33% → 90%)
+
+**Estimated Effort**: 4-6 hours
+
+---
+
+## Test Coverage Roadmap
+
+### Phase 1 (Weeks 1-2): Critical Connectors
+**Target**: 40% → 55% overall coverage
+
+- [ ] Facebook Connector: 1 test → 10+ tests
+- [ ] Google Connector: 1 test → 12+ tests
+- [ ] Kakao Connector: 1 test → 10+ tests
+
+**Deliverables**:
+- 31+ new tests
+- +15% coverage increase
+- All connectors at parity (80% coverage)
+
+### Phase 2 (Weeks 3-4): Core OAuth Client
+**Target**: 55% → 65% overall coverage
+
+- [ ] HttpRequest: 0% → 80% (10+ tests)
+- [ ] DefaultOAuth2ResourceFunction: 0% → 80% (6+ tests)
+- [ ] SBSingleInstances: 0% → 80% (5+ tests)
+- [ ] Partial coverage improvements
+
+**Deliverables**:
+- 21+ new tests
+- +10% coverage increase
+- Core HTTP/resource handling tested
+
+### Phase 3 (Weeks 5-6): Storage Modules
+**Target**: 65% → 72% overall coverage
+
+- [ ] Redis Storage: 0% → 70% (12+ tests)
+- [ ] EhCache Storage: 0% → 70% (10+ tests)
+
+**Deliverables**:
+- 22+ new tests
+- +7% coverage increase
+- Token persistence tested
+
+### Phase 4 (Weeks 7-8): Spring Integration
+**Target**: 72% → 75% overall coverage
+
+- [ ] Spring Integration: 0% → 60% (15+ tests)
+- [ ] Complete Naver Connector: 80% → 90%
+- [ ] Edge case coverage
+
+**Deliverables**:
+- 20+ new tests
+- +3% coverage increase
+- Framework integration tested
+- **75% overall coverage achieved** ✅
+
+---
+
+## Test Quality Standards
+
+### Code Coverage Metrics
+- **Instruction Coverage**: >75%
+- **Branch Coverage**: >70%
+- **Line Coverage**: >75%
+- **Method Coverage**: >80%
+
+### Test Requirements
+- **Naming**: `test{Method}_{scenario}_{expectedBehavior}()`
+- **Structure**: Given-When-Then pattern
+- **Assertions**: Specific, not generic `assertTrue()`
+- **Mocking**: Use Mockito for external dependencies
+- **Data**: Use realistic test data (not "test", "foo", "bar")
+
+### Test Categories
+```java
+@Category(UnitTest.class)        // Fast, isolated
+@Category(IntegrationTest.class) // External dependencies
+@Category(E2ETest.class)         // Full OAuth flow
+```
+
+---
+
+## Success Metrics
+
+### Coverage Targets by Module
+
+| Module | Week 2 | Week 4 | Week 6 | Week 8 | Final |
+|--------|--------|--------|--------|--------|-------|
+| **oauth-client** | 60% | 70% | 75% | 80% | ✅ |
+| **connector-naver** | 80% | 85% | 90% | 90% | ✅ |
+| **connector-kakao** | 15% | 80% | 80% | 80% | ✅ |
+| **connector-google** | 15% | 80% | 80% | 80% | ✅ |
+| **connector-facebook** | 15% | 80% | 80% | 80% | ✅ |
+| **storage-redis** | 0% | 0% | 70% | 70% | ✅ |
+| **storage-ehcache** | 0% | 0% | 70% | 70% | ✅ |
+| **integration-spring** | 0% | 0% | 0% | 60% | ✅ |
+| **Overall** | 55% | 65% | 72% | 75% | ✅ |
+
+### Quality Gates
+
+Each phase must pass:
+- ✅ All new tests pass
+- ✅ No Checkstyle violations introduced
+- ✅ No SpotBugs warnings introduced
+- ✅ Coverage increase matches target
+- ✅ Build time < 5 minutes
+- ✅ PR review approved
+
+---
+
+## Tools & Infrastructure
+
+### Test Frameworks
+- **JUnit 4.13.2** - Test framework
+- **Mockito 5.x** - Mocking framework
+- **AssertJ 3.x** - Fluent assertions
+- **WireMock 3.x** - HTTP mocking for connectors
+
+### Coverage Tools
+- **JaCoCo 0.8.12** - Coverage analysis
+- **Maven Surefire 3.5.2** - Test execution
+- **GitHub Actions** - CI/CD
+
+### Development Workflow
+```bash
+# Run tests with coverage
+mvn clean test jacoco:report
+
+# View coverage report
+open target/site/jacoco/index.html
+
+# Run specific module tests
+mvn test -pl oauth-connector/connector-kakao
+
+# Run specific test class
+mvn test -Dtest=OAuth2KakaoAccesstokenFunctionTest
+```
+
+---
+
+## Risk Mitigation
+
+### Risks & Mitigation
+
+| Risk | Impact | Probability | Mitigation |
+|------|--------|-------------|------------|
+| **API changes break tests** | High | Medium | Use contract testing, provider versioning |
+| **Network tests flaky** | Medium | High | Use WireMock, avoid real HTTP calls |
+| **Slow test execution** | Medium | Medium | Parallel execution, mock external deps |
+| **Coverage regression** | High | Low | GitHub Actions coverage checks, fail on decrease |
+| **Test maintenance burden** | Medium | High | Centralize test utilities, use page objects |
+
+---
+
+## Next Steps
+
+### Immediate Actions (This Week)
+1. ✅ Create this test coverage plan
+2. [ ] Set up WireMock for connector testing
+3. [ ] Create test data fixtures for all providers
+4. [ ] Start Phase 1: Facebook Connector tests
+
+### Continuous Monitoring
+- Weekly coverage reports
+- Track coverage trend in CI/CD
+- Update this plan as needed
+- Review and adjust targets quarterly
+
+---
+
+## References
+
+- [JaCoCo Documentation](https://www.jacoco.org/jacoco/trunk/doc/)
+- [Mockito Guide](https://javadoc.io/doc/org.mockito/mockito-core/latest/org/mockito/Mockito.html)
+- [OAuth 2.0 RFC 6749](https://tools.ietf.org/html/rfc6749)
+- [TODO.md](../TODO.md) - Overall project roadmap
+- [CONTRIBUTING.md](../CONTRIBUTING.md) - Testing guidelines
+
+---
+
+**Last Updated**: 2025-11-22
+**Next Review**: 2025-12-06 (after Phase 1)
