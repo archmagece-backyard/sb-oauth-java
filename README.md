@@ -175,13 +175,3 @@ resource_profile_uri=https://openapi.naver.com/v1/nid/me
 ```
 
 > 💡 **Kakao 참고사항**: Kakao는 client_secret이 선택적입니다. Admin Key를 사용하는 경우 추가하세요.
-
-## exit()
-
-oauth 프로토콜은 공통코드를 쓸 수 없지 않을까
-
-스펙이 너무 다양해서 로그인 프로세스나 파라미터도 제가각이다.
-사실상 표준화 실패로 봐야하지 않나.
-로그인 및 access_token 획득까지만 처리. 이후엔 해당 사이트별로 처리.
-
-어차피 진짜 미친듯이 많아야 열개, 보통 2~4개 할건데 각 사이트 개별 SDK 사용하는것도 괜찮을 것 같다.
