@@ -46,7 +46,7 @@
 		<!-- Maven Plugin Versions -->
 		<maven_compiler_plugin_version>3.13.0</maven_compiler_plugin_version>
 		<gmavenplus_plugin_version>4.0.1</gmavenplus_plugin_version>
-		<maven_surefire_plugin_version>3.5.2</maven_surefire_plugin_version>
+		<maven_surefire_plugin_version>3.5.4</maven_surefire_plugin_version>
 		<jacoco_plugin_version>0.8.12</jacoco_plugin_version>
 		<checkstyle_plugin_version>3.5.0</checkstyle_plugin_version>
 		<spotbugs_plugin_version>4.9.8.1</spotbugs_plugin_version>
