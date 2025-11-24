@@ -32,7 +32,7 @@
 		<jasypt_version>1.9.3</jasypt_version>
 		<commons_net_version>3.11.1</commons_net_version>
 		<jodd_core_version>6.3.0</jodd_core_version>
-		<jackson_fastxml_version>2.18.2</jackson_fastxml_version>
+		<jackson_fastxml_version>2.20</jackson_fastxml_version>
 		<jakarta_jsp_version>3.1.1</jakarta_jsp_version>
 		<lombok_version>1.18.36</lombok_version>
 		<groovy_version>4.0.24</groovy_version>
