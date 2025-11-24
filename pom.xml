@@ -44,7 +44,7 @@
 		<junit4_version>4.13.2</junit4_version>
 
 		<!-- Maven Plugin Versions -->
-		<maven_compiler_plugin_version>3.13.0</maven_compiler_plugin_version>
+		<maven_compiler_plugin_version>3.14.1</maven_compiler_plugin_version>
 		<gmavenplus_plugin_version>4.0.1</gmavenplus_plugin_version>
 		<maven_surefire_plugin_version>3.5.2</maven_surefire_plugin_version>
 		<jacoco_plugin_version>0.8.12</jacoco_plugin_version>
